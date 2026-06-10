@@ -1,0 +1,47 @@
+  fill(0, 100, 255);
+  rect(jogador.x - 15, jogador.y, 30, 30);
+
+  fill(255, 220, 180);
+  ellipse(jogador.x, jogador.y - 15, 30);
+
+  fill(255, 200, 0);
+  rect(jogador.x - 18, jogador.y - 30, 36, 8);
+  rect(jogador.x - 10, jogador.y - 40, 20, 12);
+}
+
+function desenharCenario() {
+  background(135, 206, 235);
+
+  // Campo
+  fill(100, 200, 100);
+  rect(0, height / 2, width / 2, height / 2);
+
+  // Cidade
+  fill(180);
+  rect(width / 2, height / 2, width / 2, height / 2);
+
+  // Prédios
+  fill(100);
+  rect(550, 180, 60, 120);
+  rect(650, 140, 80, 160);
+  rect(740, 200, 40, 100);
+
+  // Sol
+  fill(255, 255, 0);
+  ellipse(100, 80, 60);
+}
+
+function criarAlimento() {
+  return {
+    x: random(30, width - 30),
+    y: random(80, height - 30)
+  };
+}
+
+function criarLixo() {
+  return {
+    x: random(30, width - 30),
+    y: random(-300, 0),
+    vel: random(2, 5)
+  };
+}
